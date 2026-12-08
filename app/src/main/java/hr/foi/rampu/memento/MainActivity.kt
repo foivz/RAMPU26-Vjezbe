@@ -12,10 +12,13 @@ import hr.foi.rampu.memento.fragments.CompletedFragment
 import hr.foi.rampu.memento.fragments.NewsFragment
 import hr.foi.rampu.memento.fragments.PendingFragment
 import androidx.core.view.get
+import com.google.android.gms.wearable.Wearable
 import hr.foi.rampu.memento.database.TasksDatabase
 import hr.foi.rampu.memento.helpers.MockDataLoader
+import hr.foi.rampu.memento.sync.WearableSynchronizer
 
 class MainActivity : AppCompatActivity() {
+    private val dataClient by lazy { Wearable.getDataClient(this) }
     lateinit var tabLayout: TabLayout
     lateinit var viewPager2: ViewPager2
     lateinit var navDrawerLayout: DrawerLayout
@@ -84,6 +87,11 @@ class MainActivity : AppCompatActivity() {
 
         TasksDatabase.buildInstance(applicationContext)
         MockDataLoader.loadMockData()
+
+        WearableSynchronizer.sendTasks(
+            TasksDatabase.getInstance().getTasksDao().getAllTasks(false),
+            dataClient
+        )
     }
 }
 

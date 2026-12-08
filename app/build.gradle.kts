@@ -51,6 +51,8 @@ dependencies {
     implementation(libs.retrofit)
     implementation(libs.picasso)
 
+    implementation(libs.play.services.wearable)
+
 }
 
 
